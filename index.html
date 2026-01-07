@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Jarrito de Mensajes 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(to bottom, #fbc2eb, #a6c1ee);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  cursor: pointer;
+}
+
+.contenedor {
+  background: rgba(255,255,255,0.92);
+  padding: 40px;
+  border-radius: 28px;
+  max-width: 520px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.25);
+}
+
+h1 {
+  color: #8e0038;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #555;
+}
+
+#mensaje {
+  font-size: 21px;
+  color: #333;
+  margin: 30px 0;
+  min-height: 90px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+button {
+  padding: 14px 34px;
+  font-size: 18px;
+  border: none;
+  border-radius: 35px;
+  background: #c2185b;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a0154a;
+}
+</style>
+</head>
+
+<body onclick="iniciarMusica()">
+
+<audio id="audio" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="contenedor">
+  <h1>🎁 Jarrito de Mensajes 🎁</h1>
+  <p>Ábrelo cada vez que quieras sentir algo bonito 💖</p>
+
+  <div id="mensaje"></div>
+
+  <button onclick="mostrarMensaje()">presióname una y mil veces 💫</button>
+</div>
+
+<script>
+const mensajes = [
+  "💖 Eres mi lugar favorito.",
+  "🌙 Pensarte siempre me da calma.",
+  "✨ Me gustas más de lo que imaginas.",
+  "🕊️ Contigo todo se siente en paz.",
+  "💫 Eres mi casualidad favorita.",
+  "🌸 Tu sonrisa es mi debilidad.",
+  "💝 Elegirte todos los días y mil veces lo haria.",
+  "🌷 Mi día mejora solo con recordarte.",
+  "✨ Eres paz, eres hogar.",
+  "💖 Mi corazon solo late con tu nombre y tu voz.",
+  "💖 Me haces bien, así de simple.",
+  "🌙 Si supieras cuánto te pienso…",
+  "🫶 Contigo me siento yo.",
+  "💫 Mi calma tiene tu nombre.",
+  "🌸 Tu existencia ya es un regalo.",
+  "💖 Eres lo bonito que me pasó.",
+  "✨ Siempre te elijo.",
+  "🕊️ Tu forma de ser me abraza.",
+  "💝 Mi corazón sonríe por ti.",
+  "🌷 Eres mi pensamiento favorito.",
+  "💖 Eres mi unico pensamiento al despertar, al dormir y el resto del dia.",
+  "💫 Estar contigo se siente correcto."
+];
+
+function mostrarMensaje() {
+  const mensaje = document.getElementById("mensaje");
+  const random = Math.floor(Math.random() * mensajes.length);
+  mensaje.style.opacity = 0;
+
+  setTimeout(() => {
+    mensaje.innerHTML = mensajes[random];
+    mensaje.style.opacity = 1;
+  }, 300);
+}
+
+function iniciarMusica() {
+  document.getElementById("audio").play();
+}
+</script>
+
+</body>
+</html>
